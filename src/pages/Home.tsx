@@ -122,10 +122,12 @@ const Header = () => {
               <MapPin className="w-3.5 h-3.5 opacity-80" />
               1870 W Lacey Blvd, Hanford, CA 93230
             </span>
+            {/* Hours hidden from the info bar during the holiday schedule — uncomment to restore
             <span className="flex items-center gap-1.5">
               <Clock className="w-3.5 h-3.5 opacity-80" />
               Mon–Fri 9am–6pm · Sat–Sun Closed
             </span>
+            */}
           </div>
           <div className="flex items-center gap-6">
             <a href="tel:5593802220" className="flex items-center gap-1.5 hover:text-white/80 transition-colors">
@@ -741,10 +743,12 @@ const Location = () => (
 
           <div className="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
             <h3 className="font-bold text-xl text-gray-900 mb-4 flex items-center gap-2">
-              <Clock className="w-5 h-5 text-primary" /> Business Hours
+              <Clock className="w-5 h-5 text-primary" /> Holiday Hours
             </h3>
+            <p className="text-sm text-gray-500 mb-4">Special hours from Dec 24 to Jan 3. Regular hours (Mon–Fri 9:00 AM – 6:00 PM) resume Monday, Jan 4.</p>
             <table className="w-full text-left">
               <tbody>
+                {/* Regular weekly hours — uncomment (and remove the holiday list below) to restore
                 {[
                    { day: "Monday", hours: "9:00 AM – 6:00 PM", open: true },
                   { day: "Tuesday", hours: "9:00 AM – 6:00 PM", open: true },
@@ -753,6 +757,21 @@ const Location = () => (
                   { day: "Friday", hours: "9:00 AM – 6:00 PM", open: true },
                   { day: "Saturday", hours: "Closed", open: false },
                   { day: "Sunday", hours: "Closed", open: false },
+                ].map(...)}
+                */}
+                {[
+                  { day: "Thu, Dec 24", hours: "11:00 AM – 3:00 PM", open: true },
+                  { day: "Fri, Dec 25", hours: "Closed", open: false },
+                  { day: "Sat, Dec 26", hours: "3:00 PM – 6:00 PM", open: true },
+                  { day: "Sun, Dec 27", hours: "Closed", open: false },
+                  { day: "Mon, Dec 28", hours: "11:00 AM – 3:00 PM", open: true },
+                  { day: "Tue, Dec 29", hours: "11:00 AM – 3:00 PM", open: true },
+                  { day: "Wed, Dec 30", hours: "3:00 PM – 6:00 PM", open: true },
+                  { day: "Thu, Dec 31", hours: "11:00 AM – 3:00 PM", open: true },
+                  { day: "Fri, Jan 1", hours: "Closed", open: false },
+                  { day: "Sat, Jan 2", hours: "Closed", open: false },
+                  { day: "Sun, Jan 3", hours: "3:00 PM – 6:00 PM", open: true },
+                  { day: "Mon, Jan 4 onward", hours: "9:00 AM – 6:00 PM (Mon–Fri)", open: true },
                 ].map(({ day, hours, open }, i, arr) => (
                   <tr key={day} className={i < arr.length - 1 ? "border-b border-gray-100" : ""}>
                     <td className="py-3 font-medium text-gray-700">{day}</td>
@@ -914,6 +933,7 @@ const Footer = () => (
         </div>
 
         <div>
+          {/* Hours hidden from the footer during the holiday schedule — uncomment to restore
           <h4 className="text-lg font-bold mb-5">Business Hours</h4>
           <ul className="space-y-2.5 text-sm text-white/70 font-mono">
             {[["Mon – Fri","9:00 AM – 6:00 PM"],["Sat – Sun","Closed"]].map(([day, time]) => (
@@ -923,7 +943,8 @@ const Footer = () => (
               </li>
             ))}
           </ul>
-          <div className="mt-6 pt-5 border-t border-white/20">
+          */}
+          <div>
             <p className="text-xs text-white/50 uppercase tracking-wider mb-2">Languages Spoken</p>
             <p className="text-white/80 font-semibold">English · Punjabi · Hindi</p>
           </div>
